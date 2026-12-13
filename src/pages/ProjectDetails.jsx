@@ -20,7 +20,7 @@ export default function ProjectDetails() {
     return (
       <div className="space-y-6 py-8">
         <h2 className="text-3xl font-semibold">Project not found</h2>
-        <p className="text-muted">This project doesn&apos;t exist or was moved.</p>
+        <p className="text-muted-foreground">This project doesn&apos;t exist or was moved.</p>
         <Button variant="outline" asChild>
           <Link to="/projects">
             <ArrowLeft className="mr-2 h-4 w-4" /> Back to projects
@@ -49,15 +49,15 @@ export default function ProjectDetails() {
     <div className="space-y-8">
       <Link
         to="/projects"
-        className="group inline-flex w-fit items-center gap-2 text-sm text-muted transition hover:text-primary"
+        className="group inline-flex w-fit items-center gap-2 text-sm text-muted-foreground transition hover:text-primary"
       >
         <ArrowLeft className="h-4 w-4 transition group-hover:-translate-x-0.5" /> Projects
       </Link>
 
       <div>
         <h2 className="text-3xl font-semibold">{project.name}</h2>
-        <p className="mt-2 text-sm text-muted">{project.period}</p>
-        <p className="mt-3 text-muted">{renderRich(project.description)}</p>
+        <p className="mt-2 text-sm text-muted-foreground">{project.period}</p>
+        <p className="mt-3 text-muted-foreground">{renderRich(project.description)}</p>
         {project.links?.length ? (
           <div className="mt-4 flex flex-wrap gap-3">
             {project.links.map((link) => (
@@ -90,7 +90,7 @@ export default function ProjectDetails() {
               className="aspect-video w-full bg-black"
             />
             {project.demoVideo.caption ? (
-              <figcaption className="px-4 py-3 text-sm text-muted">{project.demoVideo.caption}</figcaption>
+              <figcaption className="px-4 py-3 text-sm text-muted-foreground">{project.demoVideo.caption}</figcaption>
             ) : null}
           </figure>
         </div>
@@ -145,7 +145,7 @@ export default function ProjectDetails() {
                 type="button"
                 onClick={() => setSelected(null)}
                 aria-label="Close fullscreen view"
-                className="absolute top-4 right-4 rounded-md border border-border bg-background/80 p-2 text-muted transition hover:text-primary"
+                className="absolute top-4 right-4 rounded-md border border-border bg-background/80 p-2 text-muted-foreground transition hover:text-primary"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -156,7 +156,7 @@ export default function ProjectDetails() {
                   setSelected((selected - 1 + screenshots.length) % screenshots.length)
                 }}
                 aria-label="Previous screenshot"
-                className="absolute left-3 rounded-md border border-border bg-background/80 p-2 text-muted transition hover:text-primary sm:left-6"
+                className="absolute left-3 rounded-md border border-border bg-background/80 p-2 text-muted-foreground transition hover:text-primary sm:left-6"
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
@@ -166,7 +166,7 @@ export default function ProjectDetails() {
                   alt={screenshots[selected].caption || `${project.name} screenshot ${selected + 1}`}
                   className="max-h-[76vh] w-auto max-w-full rounded-lg object-contain"
                 />
-                <figcaption className="mt-3 flex items-center justify-center gap-3 text-center text-sm text-muted">
+                <figcaption className="mt-3 flex items-center justify-center gap-3 text-center text-sm text-muted-foreground">
                   <span>{screenshots[selected].caption}</span>
                   <span className="shrink-0 font-mono text-xs">
                     {selected + 1} / {screenshots.length}
@@ -180,7 +180,7 @@ export default function ProjectDetails() {
                   setSelected((selected + 1) % screenshots.length)
                 }}
                 aria-label="Next screenshot"
-                className="absolute right-3 rounded-md border border-border bg-background/80 p-2 text-muted transition hover:text-primary sm:right-6"
+                className="absolute right-3 rounded-md border border-border bg-background/80 p-2 text-muted-foreground transition hover:text-primary sm:right-6"
               >
                 <ChevronRight className="h-5 w-5" />
               </button>
@@ -188,7 +188,7 @@ export default function ProjectDetails() {
           ) : null}
         </div>
       ) : project.demoVideo?.src ? null : (
-        <p className="text-sm text-muted">
+        <p className="text-sm text-muted-foreground">
           Screenshots coming soon — add images to <code className="text-foreground">public/screenshots/{project.slug}/</code> and
           list them in <code className="text-foreground">src/data/cv.js</code>.
         </p>
@@ -197,7 +197,7 @@ export default function ProjectDetails() {
       {details.length ? (
         <div className="space-y-4">
           <h3 className="text-xl font-semibold">Overview</h3>
-          <div className="space-y-3 text-sm leading-relaxed text-muted">
+          <div className="space-y-3 text-sm leading-relaxed text-muted-foreground">
             {details.map((paragraph, di) => (
               <p key={`detail-${di}`}>{renderRich(paragraph)}</p>
             ))}
@@ -207,7 +207,7 @@ export default function ProjectDetails() {
 
       <div>
         <h3 className="text-xl font-semibold">Highlights</h3>
-        <ul className="mt-3 divide-y divide-border/60 border-y border-border/60 text-sm text-muted">
+        <ul className="mt-3 divide-y divide-border/60 border-y border-border/60 text-sm text-muted-foreground">
           {project.highlights.map((item, hi) => (
             <li key={`hl-${hi}`} className="flex gap-3 py-2.5">
               <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />

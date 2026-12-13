@@ -14,7 +14,7 @@ export default function About() {
     <div className="space-y-10">
       <div>
         <h2 className="text-3xl font-semibold">About</h2>
-        <p className="mt-3 text-muted">I’m a pragmatic software engineer who turns ambiguous product needs into reliable systems. I lead full‑stack architecture, payments, and automation work — with a focus on observability, fault-tolerance, and developer ergonomics.</p>
+        <p className="mt-3 text-muted-foreground">I’m a pragmatic software engineer who turns ambiguous product needs into reliable systems. I lead full‑stack architecture, payments, and automation work — with a focus on observability, fault-tolerance, and developer ergonomics.</p>
       </div>
 
       <section>
@@ -28,7 +28,7 @@ export default function About() {
               key={label}
               className={`flex items-baseline justify-between gap-3 border-border/60 py-3 sm:gap-4${i > 0 ? " border-t md:border-t-0" : ""}${i < 2 ? " md:border-b" : ""}`}
             >
-              <dt className="flex shrink-0 items-center gap-2 text-sm text-muted">
+              <dt className="flex shrink-0 items-center gap-2 text-sm text-muted-foreground">
                 <Icon className="h-3.5 w-3.5" />
                 {label}
               </dt>
@@ -64,7 +64,7 @@ export default function About() {
             <span className="font-mono text-sm text-primary">03</span>
             <h3 className="text-xl font-semibold">Previous versions</h3>
           </div>
-          <p className="mt-2 text-sm text-muted">Earlier designs of this site, kept reachable.</p>
+          <p className="mt-2 text-sm text-muted-foreground">Earlier designs of this site, kept reachable.</p>
           <div className="mt-2 divide-y divide-border/60 border-y border-border/60">
             {cv.versions.map((v) => (
               <a
@@ -76,9 +76,9 @@ export default function About() {
               >
                 <div className="flex flex-wrap items-baseline gap-x-3">
                   <span className="font-semibold group-hover:text-primary">{v.version}</span>
-                  <span className="text-sm text-muted">{v.note}</span>
+                  <span className="text-sm text-muted-foreground">{v.note}</span>
                 </div>
-                <ArrowUpRight className="h-4 w-4 shrink-0 text-muted transition group-hover:text-primary" />
+                <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground transition group-hover:text-primary" />
               </a>
             ))}
           </div>

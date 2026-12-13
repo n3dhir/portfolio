@@ -8,7 +8,7 @@ export default function Experience() {
     <div className="space-y-10">
       <div>
         <h2 className="text-3xl font-semibold">Experience</h2>
-        <p className="mt-3 text-muted">Production engineering ownership and system design for high-availability SaaS platforms, with emphasis on automation and scalable migrations. Click a role for details.</p>
+        <p className="mt-3 text-muted-foreground">Production engineering ownership and system design for high-availability SaaS platforms, with emphasis on automation and scalable migrations. Click a role for details.</p>
       </div>
       <div className="divide-y divide-border/60 border-y border-border/60">
         {cv.experience.map((role, index) => (
@@ -28,12 +28,12 @@ export default function Experience() {
             ) : null}
             <div className="min-w-0 flex-1">
               <p className="text-lg font-semibold transition group-hover:text-primary">{role.role}</p>
-              <p className="mt-0.5 text-sm text-muted">
+              <p className="mt-0.5 text-sm text-muted-foreground">
                 {role.company} • {role.location} • {role.period}
               </p>
-              <p className="mt-1.5 line-clamp-2 text-sm text-muted">{renderRich(role.highlights[0])}</p>
+              <p className="mt-1.5 line-clamp-2 text-sm text-muted-foreground">{renderRich(role.highlights[0])}</p>
             </div>
-            <ArrowRight className="h-5 w-5 shrink-0 text-muted transition group-hover:translate-x-1 group-hover:text-primary" />
+            <ArrowRight className="h-5 w-5 shrink-0 text-muted-foreground transition group-hover:translate-x-1 group-hover:text-primary" />
           </Link>
         ))}
       </div>

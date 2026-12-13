@@ -8,7 +8,7 @@ export default function Education() {
     <div className="space-y-10">
       <div>
         <h2 className="text-3xl font-semibold">Education & Certifications</h2>
-        <p className="mt-3 text-muted">Formal education complemented by certificates that strengthen my skills.</p>
+        <p className="mt-3 text-muted-foreground">Formal education complemented by certificates that strengthen my skills.</p>
       </div>
 
       <section>
@@ -30,7 +30,7 @@ export default function Education() {
                 ) : null}
                 <div className="min-w-0">
                   <p className="text-lg font-semibold">{item.degree}</p>
-                  <p className="mt-0.5 text-sm text-muted">
+                  <p className="mt-0.5 text-sm text-muted-foreground">
                     {item.school} • {item.location}
                   </p>
                 </div>
@@ -53,13 +53,13 @@ export default function Education() {
               href={cert.href}
               target="_blank"
               rel="noreferrer"
-              className="group flex items-center justify-between gap-4 py-3 text-sm text-muted transition hover:text-foreground"
+              className="group flex items-center justify-between gap-4 py-3 text-sm text-muted-foreground transition hover:text-foreground"
             >
               <span className="flex min-w-0 items-center gap-2.5">
                 {cert.icon ? <ItemIcon icon={cert.icon} /> : null}
                 <span className="truncate" title={cert.label}>{cert.label}</span>
               </span>
-              <ArrowUpRight className="h-4 w-4 shrink-0 text-muted transition group-hover:text-primary" />
+              <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground transition group-hover:text-primary" />
             </a>
           ))}
         </div>

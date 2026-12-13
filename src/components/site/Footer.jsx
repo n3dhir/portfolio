@@ -4,7 +4,7 @@ import { cv } from "../../data/cv"
 export default function Footer() {
   return (
     <footer className="border-t border-border/60 py-8">
-      <div className="container-wide flex flex-col justify-between gap-3 text-sm text-muted md:flex-row md:items-center">
+      <div className="container-wide flex flex-col justify-between gap-3 text-sm text-muted-foreground md:flex-row md:items-center">
         <p>© {new Date().getFullYear()} Nadhir Halbouni. All rights reserved.</p>
         <div className="flex items-center gap-1">
           <a

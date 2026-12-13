@@ -18,7 +18,7 @@ export default function ExperienceDetails() {
     return (
       <div className="space-y-6 py-8">
         <h2 className="text-3xl font-semibold">Role not found</h2>
-        <p className="text-muted">This role doesn&apos;t exist or was moved.</p>
+        <p className="text-muted-foreground">This role doesn&apos;t exist or was moved.</p>
         <Button variant="outline" asChild>
           <Link to="/experience">
             <ArrowLeft className="mr-2 h-4 w-4" /> Back to experience
@@ -34,7 +34,7 @@ export default function ExperienceDetails() {
     <div className="space-y-8">
       <Link
         to="/experience"
-        className="group inline-flex w-fit items-center gap-2 text-sm text-muted transition hover:text-primary"
+        className="group inline-flex w-fit items-center gap-2 text-sm text-muted-foreground transition hover:text-primary"
       >
         <ArrowLeft className="h-4 w-4 transition group-hover:-translate-x-0.5" /> Experience
       </Link>
@@ -50,7 +50,7 @@ export default function ExperienceDetails() {
           ) : null}
           <div>
             <h2 className="text-3xl font-semibold">{role.role}</h2>
-            <p className="mt-2 text-sm text-muted">
+            <p className="mt-2 text-sm text-muted-foreground">
               {role.company} • {role.location} • {role.period}
             </p>
           </div>
@@ -60,7 +60,7 @@ export default function ExperienceDetails() {
       {details.length ? (
         <div className="space-y-4">
           <h3 className="text-xl font-semibold">Overview</h3>
-          <div className="space-y-3 text-sm leading-relaxed text-muted">
+          <div className="space-y-3 text-sm leading-relaxed text-muted-foreground">
             {details.map((paragraph, di) => (
               <p key={`detail-${di}`}>{renderRich(paragraph)}</p>
             ))}
@@ -70,7 +70,7 @@ export default function ExperienceDetails() {
 
       <div>
         <h3 className="text-xl font-semibold">Highlights</h3>
-        <ul className="mt-3 divide-y divide-border/60 border-y border-border/60 text-sm text-muted">
+        <ul className="mt-3 divide-y divide-border/60 border-y border-border/60 text-sm text-muted-foreground">
           {role.highlights.map((item, hi) => (
             <li key={`hl-${hi}`} className="flex gap-3 py-2.5">
               <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
@@ -83,7 +83,7 @@ export default function ExperienceDetails() {
       {role.impact?.length ? (
         <div>
           <h3 className="text-xl font-semibold">Impact</h3>
-          <ul className="mt-3 divide-y divide-border/60 border-y border-border/60 text-sm text-muted">
+          <ul className="mt-3 divide-y divide-border/60 border-y border-border/60 text-sm text-muted-foreground">
             {role.impact.map((item, ii) => (
               <li key={`impact-${ii}`} className="flex gap-3 py-2.5">
                 <TrendingUp className="mt-0.5 h-4 w-4 shrink-0 text-primary" />

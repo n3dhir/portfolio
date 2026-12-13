@@ -8,7 +8,7 @@ export default function NotFound() {
       <p className="text-7xl font-bold tracking-tight text-primary/90 md:text-8xl">404</p>
       <div className="space-y-2">
         <h2 className="text-2xl font-semibold">Lost in the terminal?</h2>
-        <p className="text-muted">The page you are looking for doesn&apos;t exist or was moved.</p>
+        <p className="text-muted-foreground">The page you are looking for doesn&apos;t exist or was moved.</p>
       </div>
       <div className="flex justify-center gap-3">
         <Button asChild>

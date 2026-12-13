@@ -64,12 +64,12 @@ export default function Skills() {
     <div className="space-y-8">
       <div>
         <h2 className="text-3xl font-semibold">Skills</h2>
-        <p className="mt-3 text-muted">Technologies and practices I use to build reliable, maintainable systems.</p>
+        <p className="mt-3 text-muted-foreground">Technologies and practices I use to build reliable, maintainable systems.</p>
       </div>
       <div className="divide-y divide-border/60 border-y border-border/60">
         {groups.map((group, gi) => (
           <div key={group.title} className="grid gap-4 py-6 md:grid-cols-[180px_1fr] md:gap-6">
-            <p className="text-sm text-muted">
+            <p className="text-sm text-muted-foreground">
               <span className="mr-2 text-primary">{String(gi + 1).padStart(2, "0")}</span>
               {group.title}
             </p>

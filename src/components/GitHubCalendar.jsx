@@ -67,7 +67,7 @@ export default function GitHubCalendar() {
           {state.status === "loading" ? "Contributions" : `${state.total} contributions in the last year`}
         </h4>
         <a
-          className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-sm text-muted transition hover:text-primary"
+          className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-sm text-muted-foreground transition hover:text-primary"
           href={`https://github.com/${state.user}`}
           target="_blank"
           rel="noreferrer"
@@ -77,14 +77,14 @@ export default function GitHubCalendar() {
       </div>
       <div className="mt-2">
         {state.status === "loading" ? (
-          <p className="py-4 text-center text-sm text-muted">Loading contributions…</p>
+          <p className="py-4 text-center text-sm text-muted-foreground">Loading contributions…</p>
         ) : (
           <>
           <div className="overflow-x-auto pb-1">
             <div className="flex w-max gap-[3px] mx-auto">
               {state.weeks.map((week, i) => (
                 <div key={i} className="flex flex-col gap-[3px]">
-                  <span className="h-4 text-[10px] leading-4 text-muted">
+                  <span className="h-4 text-[10px] leading-4 text-muted-foreground">
                     {labels[i]}
                   </span>
                   {week.contributionDays.map((day) => (
@@ -106,7 +106,7 @@ export default function GitHubCalendar() {
               ))}
             </div>
           </div>
-          <div className="mt-2 flex items-center justify-end gap-1.5 text-[11px] text-muted">
+          <div className="mt-2 flex items-center justify-end gap-1.5 text-[11px] text-muted-foreground">
             Less
             {SCALE.map((c) => (
               <span key={c} style={{ backgroundColor: c }} className="h-[10px] w-[10px] rounded-[2px]" />

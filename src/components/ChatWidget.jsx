@@ -73,7 +73,7 @@ export default function ChatWidget() {
               type="button"
               onClick={() => setOpen(false)}
               aria-label="Close chat"
-              className="rounded-md p-1 text-muted transition hover:text-primary"
+              className="rounded-md p-1 text-muted-foreground transition hover:text-primary"
             >
               <X className="h-4 w-4" />
             </button>
@@ -85,7 +85,7 @@ export default function ChatWidget() {
                 className={`rounded-lg px-3 py-2 text-sm leading-relaxed ${
                   m.role === "user"
                     ? "ml-8 bg-primary/20 text-foreground"
-                    : "mr-8 bg-foreground/5 text-muted"
+                    : "mr-8 bg-foreground/5 text-muted-foreground"
                 }`}
               >
                 {m.role === "assistant" ? (
@@ -128,7 +128,7 @@ export default function ChatWidget() {
                 )}
               </div>
             ))}
-            {busy ? <p className="mr-8 rounded-lg bg-foreground/5 px-3 py-2 text-sm text-muted">…</p> : null}
+            {busy ? <p className="mr-8 rounded-lg bg-foreground/5 px-3 py-2 text-sm text-muted-foreground">…</p> : null}
           </div>
           {messages.length <= 1 ? (
             <div className="flex flex-wrap gap-2 px-4 pb-2">
@@ -137,7 +137,7 @@ export default function ChatWidget() {
                   key={s}
                   type="button"
                   onClick={() => send(s)}
-                  className="rounded-full border border-border px-3 py-1 text-xs text-muted transition hover:border-primary hover:text-primary"
+                  className="rounded-full border border-border px-3 py-1 text-xs text-muted-foreground transition hover:border-primary hover:text-primary"
                 >
                   {s}
                 </button>
@@ -165,13 +165,13 @@ export default function ChatWidget() {
               aria-label="Chat message"
               maxLength={1000}
               rows={2}
-              className="max-h-28 w-full resize-none bg-transparent text-sm text-foreground placeholder:text-muted focus:outline-none"
+              className="max-h-28 w-full resize-none bg-transparent text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
             />
             <button
               type="submit"
               disabled={busy || !draft.trim()}
               aria-label="Send message"
-              className="rounded-md p-1.5 text-muted transition hover:text-primary disabled:opacity-40"
+              className="rounded-md p-1.5 text-muted-foreground transition hover:text-primary disabled:opacity-40"
             >
               <Send className="h-4 w-4" />
             </button>
@@ -182,7 +182,7 @@ export default function ChatWidget() {
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-label={open ? "Close chat" : "Open chat"}
-        className="animate-chat-glow rounded-full border border-primary/50 bg-card p-3.5 text-muted transition hover:border-primary hover:text-primary"
+        className="animate-chat-glow rounded-full border border-primary/50 bg-card p-3.5 text-muted-foreground transition hover:border-primary hover:text-primary"
       >
         {open ? <X className="h-5 w-5" /> : <MessageCircle className="h-5 w-5" />}
       </button>

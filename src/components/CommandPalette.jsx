@@ -96,7 +96,7 @@ export default function CommandPalette() {
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-2 border-b border-border px-4">
-          <Search className="h-4 w-4 shrink-0 text-muted" />
+          <Search className="h-4 w-4 shrink-0 text-muted-foreground" />
           <input
             ref={inputRef}
             value={query}
@@ -113,14 +113,14 @@ export default function CommandPalette() {
               }
             }}
             placeholder="Go to page or project…"
-            className="w-full bg-transparent py-3 text-sm text-foreground placeholder:text-muted focus:outline-none"
+            className="w-full bg-transparent py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
             aria-label="Search pages and projects"
           />
-          <kbd className="rounded border border-border px-1.5 py-0.5 text-[10px] text-muted">ESC</kbd>
+          <kbd className="rounded border border-border px-1.5 py-0.5 text-[10px] text-muted-foreground">ESC</kbd>
         </div>
         <div className="max-h-72 overflow-y-auto p-2">
           {results.length === 0 ? (
-            <p className="px-3 py-6 text-center text-sm text-muted">No matches.</p>
+            <p className="px-3 py-6 text-center text-sm text-muted-foreground">No matches.</p>
           ) : (
             results.map((entry, i) => (
               <button
@@ -129,7 +129,7 @@ export default function CommandPalette() {
                 onClick={() => go(entry.to)}
                 onMouseEnter={() => setActive(i)}
                 className={`flex w-full items-center justify-between gap-4 rounded-md px-3 py-2 text-left text-sm transition ${
-                  i === active ? "bg-foreground/10 text-foreground" : "text-muted"
+                  i === active ? "bg-foreground/10 text-foreground" : "text-muted-foreground"
                 }`}
               >
                 <span>{entry.label}</span>

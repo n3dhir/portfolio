@@ -17,7 +17,7 @@ export default function Home() {
           />
         </div>
         <div className="order-1 space-y-6 lg:order-2">
-          <div className="inline-flex items-center gap-2 rounded-full border border-border bg-foreground/5 px-3 py-1 text-xs text-muted">
+          <div className="inline-flex items-center gap-2 rounded-full border border-border bg-foreground/5 px-3 py-1 text-xs text-muted-foreground">
             <span className="h-2 w-2 rounded-full bg-primary" />
             Available for full-stack & AI product work
           </div>
@@ -28,17 +28,17 @@ export default function Home() {
               className="h-16 w-16 shrink-0 rounded-full object-cover object-center"
             />
             <div>
-              <p className="text-sm text-muted">Hi — I’m Nadhir Halbouni, {cv.title}</p>
-              <p className="mt-0.5 text-xs text-muted/70">Ariana, Tunisia</p>
+              <p className="text-sm text-muted-foreground">Hi — I’m Nadhir Halbouni, {cv.title}</p>
+              <p className="mt-0.5 text-xs text-muted-foreground/70">Ariana, Tunisia</p>
             </div>
           </div>
           <div>
-            <p className="hidden text-sm text-muted lg:block">Hi — I’m Nadhir Halbouni, {cv.title}</p>
+            <p className="hidden text-sm text-muted-foreground lg:block">Hi — I’m Nadhir Halbouni, {cv.title}</p>
             <h1 className="mt-3 text-4xl font-semibold leading-tight md:text-5xl">
               From production SaaS to AI-powered products.
             </h1>
           </div>
-          <p className="text-base text-muted">{renderRich(cv.summary)}</p>
+          <p className="text-base text-muted-foreground">{renderRich(cv.summary)}</p>
           <div className="flex flex-wrap gap-3">
             <Button asChild>
               <Link to="/contact">Let’s work together</Link>

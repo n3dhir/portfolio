@@ -9,9 +9,9 @@ function UseRow({ item }) {
         <ItemIcon icon={item.icon} />
         <p className="truncate text-sm font-medium text-foreground">{item.label}</p>
       </span>
-      {item.desc ? <p className="truncate text-sm text-muted sm:min-w-0 sm:flex-1">{item.desc}</p> : null}
+      {item.desc ? <p className="truncate text-sm text-muted-foreground sm:min-w-0 sm:flex-1">{item.desc}</p> : null}
       {item.href ? (
-        <ArrowUpRight className="absolute right-2 top-2 h-4 w-4 shrink-0 text-muted transition group-hover:text-primary sm:static sm:opacity-0 sm:group-hover:opacity-100" />
+        <ArrowUpRight className="absolute right-2 top-2 h-4 w-4 shrink-0 text-muted-foreground transition group-hover:text-primary sm:static sm:opacity-0 sm:group-hover:opacity-100" />
       ) : null}
     </>
   )
@@ -36,12 +36,12 @@ export default function Stack() {
     <div className="space-y-8">
       <div>
         <h2 className="text-3xl font-semibold">Stack</h2>
-        <p className="mt-3 text-muted">Tools I use to build, ship, and operate software — detected from my actual machine, not aspirational.</p>
+        <p className="mt-3 text-muted-foreground">Tools I use to build, ship, and operate software — detected from my actual machine, not aspirational.</p>
       </div>
       <div className="divide-y divide-border/60 border-y border-border/60">
         {cv.uses.map((group, gi) => (
           <div key={group.title} className="grid min-w-0 gap-4 py-6 md:grid-cols-[180px_1fr] md:gap-6">
-            <p className="text-sm text-muted">
+            <p className="text-sm text-muted-foreground">
               <span className="mr-2 text-primary">{String(gi + 1).padStart(2, "0")}</span>
               {group.title}
             </p>

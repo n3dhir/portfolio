@@ -33,7 +33,7 @@ export default function NavBar() {
               to={link.to}
               className={({ isActive }) =>
                 `rounded-md px-3 py-2 text-sm transition ${
-                  isActive ? "bg-foreground/10 text-foreground" : "text-muted hover:text-foreground"
+                  isActive ? "bg-foreground/10 text-foreground" : "text-muted-foreground hover:text-foreground"
                 }`
               }
             >
@@ -73,7 +73,7 @@ export default function NavBar() {
                 onClick={() => setOpen(false)}
                 className={({ isActive }) =>
                   `rounded-md px-3 py-2 text-sm transition ${
-                    isActive ? "bg-foreground/10 text-foreground" : "text-muted hover:text-foreground"
+                    isActive ? "bg-foreground/10 text-foreground" : "text-muted-foreground hover:text-foreground"
                   }`
                 }
               >
