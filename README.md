@@ -30,9 +30,13 @@ This repo includes a minimal Express server at `server/index.js` that serves the
 ```bash
 npm install
 npm run build   # build the Vite app into dist/
-npm start       # runs node server/index.js on port 3000
+npm start       # runs node server/index.js on the first free port from 3001
 ```
 
-Set `PORT` to change the listening port, e.g. `PORT=8080 npm start`.
+Set `PORT` to change the starting port, e.g. `PORT=8080 npm start`. If that port is
+already in use (for example when several worktrees run at once), the server tries the
+next 20 ports. The port it got is written to `.dev-ports.json`, which `npm run dev`
+reads so its `/api` proxy follows this checkout's server instead of a fixed 3001.
+Vite already picks the next free port for the site itself.
 
 Deploy note: `dist/` is intentionally committed — build locally, then push directly to the VPS.
