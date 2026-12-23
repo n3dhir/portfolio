@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react"
 import { NavLink, useLocation } from "react-router-dom"
-import { Menu, Search } from "lucide-react"
+import { Menu, Moon, Search, Sun } from "lucide-react"
 import { Button } from "../ui/button"
 import { PALETTE_EVENT } from "../CommandPalette"
+import { getPreferredTheme, toggleTheme } from "../../lib/theme"
 
 const links = [
   { to: "/", label: "Home" },
@@ -19,6 +20,7 @@ const links = [
 
 export default function NavBar() {
   const [open, setOpen] = useState(false)
+  const [theme, setThemeState] = useState(() => getPreferredTheme())
   const location = useLocation()
   const toggleRef = useRef(null)
 
@@ -52,7 +54,7 @@ export default function NavBar() {
               to={link.to}
               className={({ isActive }) =>
                 `rounded-md px-3 py-2 text-sm transition ${
-                  isActive ? "bg-white/10 text-foreground" : "text-muted hover:text-foreground"
+                  isActive ? "bg-foreground/10 text-foreground" : "text-muted hover:text-foreground"
                 }`
               }
             >
@@ -69,6 +71,16 @@ export default function NavBar() {
             onClick={() => window.dispatchEvent(new Event(PALETTE_EVENT))}
           >
             <Search className="h-5 w-5" />
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+            aria-pressed={theme === "dark"}
+            title={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+            onClick={() => setThemeState(toggleTheme())}
+          >
+            {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
           </Button>
           <Button
             ref={toggleRef}
@@ -96,7 +108,7 @@ export default function NavBar() {
               onClick={() => setOpen(false)}
               className={({ isActive }) =>
                 `rounded-md px-3 py-2 text-sm transition ${
-                  isActive ? "bg-white/10 text-foreground" : "text-muted hover:text-foreground"
+                  isActive ? "bg-foreground/10 text-foreground" : "text-muted hover:text-foreground"
                 }`
               }
             >

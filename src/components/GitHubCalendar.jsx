@@ -4,8 +4,14 @@ import { ArrowUpRight } from "lucide-react"
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
-// Site theme scale: slate empty cell + 4 teal steps (matches --primary).
-const SCALE = ["#232b3a", "#134e4a", "#0f766e", "#14b8a6", "#5eead4"]
+// Theme-aware scale (see --contrib-* in styles.css). Matches the site's teal primary.
+const SCALE = [
+  "hsl(var(--contrib-0))",
+  "hsl(var(--contrib-1))",
+  "hsl(var(--contrib-2))",
+  "hsl(var(--contrib-3))",
+  "hsl(var(--contrib-4))",
+]
 
 function monthLabels(weeks) {
   let prevMonth = -1

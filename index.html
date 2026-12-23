@@ -17,6 +17,21 @@
     <meta property="og:image" content="https://n3dhir.com/profile.png" />
     <meta name="twitter:image" content="https://n3dhir.com/profile.png" />
     <script defer src="https://umami.n3dhir.com/script.js" data-website-id="cd8f54bf-1245-4503-b355-6c3f62bc544d"></script>
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("theme");
+          var theme = stored === "light" || stored === "dark"
+            ? stored
+            : (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+          var dark = theme === "dark";
+          document.documentElement.classList.toggle("dark", dark);
+          document.documentElement.style.colorScheme = dark ? "dark" : "light";
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute("content", dark ? "#0b1220" : "#f8fafc");
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

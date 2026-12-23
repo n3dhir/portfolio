@@ -23,7 +23,7 @@ export default function Experience() {
                 src={role.logo}
                 alt={`${role.company} logo`}
                 loading="lazy"
-                className="h-11 w-11 shrink-0 self-start rounded-xl object-cover shadow-lg ring-1 ring-white/15"
+                className="h-11 w-11 shrink-0 self-start rounded-xl object-cover shadow-lg ring-1 ring-foreground/10"
               />
             ) : null}
             <div className="min-w-0 flex-1">
