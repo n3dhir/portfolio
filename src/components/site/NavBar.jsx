@@ -1,5 +1,5 @@
-import { useState } from "react"
-import { NavLink } from "react-router-dom"
+import { useEffect, useRef, useState } from "react"
+import { NavLink, useLocation } from "react-router-dom"
 import { Menu, Search } from "lucide-react"
 import { Button } from "../ui/button"
 import { PALETTE_EVENT } from "../CommandPalette"
@@ -19,6 +19,26 @@ const links = [
 
 export default function NavBar() {
   const [open, setOpen] = useState(false)
+  const location = useLocation()
+  const toggleRef = useRef(null)
+
+  useEffect(() => {
+    setOpen(false)
+  }, [location.pathname, location.search, location.hash])
+
+  useEffect(() => {
+    if (!open) return
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setOpen(false)
+        toggleRef.current?.focus()
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown)
+    return () => window.removeEventListener("keydown", handleKeyDown)
+  }, [open])
 
   return (
     <header className={`sticky top-0 z-40 border-b border-border/60 backdrop-blur ${open ? 'bg-background/80 lg:bg-transparent' : 'bg-transparent'}`}>
@@ -51,36 +71,40 @@ export default function NavBar() {
             <Search className="h-5 w-5" />
           </Button>
           <Button
+            ref={toggleRef}
             variant="ghost"
             size="icon"
             className="lg:hidden"
-            aria-label="Open navigation"
+            aria-label={open ? "Close navigation" : "Open navigation"}
+            aria-expanded={open}
+            aria-controls="mobile-nav"
             onClick={() => setOpen((prev) => !prev)}
           >
             <Menu className="h-5 w-5" />
           </Button>
         </div>
       </div>
-      {open && (
-        <div className="border-t border-border/60 bg-background/95 lg:hidden">
-          <div className="container-wide flex flex-col gap-2 py-4">
-            {links.map((link) => (
-              <NavLink
-                key={link.to}
-                to={link.to}
-                onClick={() => setOpen(false)}
-                className={({ isActive }) =>
-                  `rounded-md px-3 py-2 text-sm transition ${
-                    isActive ? "bg-white/10 text-foreground" : "text-muted hover:text-foreground"
-                  }`
-                }
-              >
-                {link.label}
-              </NavLink>
-            ))}
-          </div>
+      <div
+        id="mobile-nav"
+        className={`border-t border-border/60 bg-background/95 lg:hidden ${open ? "" : "hidden"}`}
+      >
+        <div className="container-wide flex flex-col gap-2 py-4">
+          {links.map((link) => (
+            <NavLink
+              key={link.to}
+              to={link.to}
+              onClick={() => setOpen(false)}
+              className={({ isActive }) =>
+                `rounded-md px-3 py-2 text-sm transition ${
+                  isActive ? "bg-white/10 text-foreground" : "text-muted hover:text-foreground"
+                }`
+              }
+            >
+              {link.label}
+            </NavLink>
+          ))}
         </div>
-      )}
+      </div>
     </header>
   )
 }
