@@ -45,7 +45,7 @@ export default function ExperienceDetails() {
             <img
               src={role.logo}
               alt={`${role.company} logo`}
-              className="h-14 w-14 shrink-0 rounded-2xl object-cover shadow-lg ring-1 ring-white/15"
+              className="h-14 w-14 shrink-0 rounded-2xl object-cover shadow-lg ring-1 ring-foreground/10"
             />
           ) : null}
           <div>
