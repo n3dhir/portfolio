@@ -6,6 +6,7 @@ import dotenv from 'dotenv'
 import * as Sentry from '@sentry/node'
 import githubRouter from './github.js'
 import chatRouter from './chat.js'
+import contactRouter from './contact.js'
 
 dotenv.config()
 
@@ -29,6 +30,7 @@ const rootPath = path.join(__dirname, '..')
 app.use(express.json({ limit: "16kb" }))
 app.use('/api/github', githubRouter)
 app.use('/api/chat', chatRouter)
+app.use('/api/contact', contactRouter)
 
 if (fs.existsSync(distPath)) {
   app.use(express.static(distPath))

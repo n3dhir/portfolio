@@ -37,4 +37,17 @@ npm start       # runs node server/index.js on port 3000
 
 Set `PORT` to change the listening port, e.g. `PORT=8080 npm start`.
 
+Contact form
+------------
+The Contact page posts to `POST /api/contact`, which sends mail through Gmail SMTP (nodemailer) using an App Password.
+
+Required environment variables:
+- `GMAIL_USER` — the Gmail account that sends the message
+- `GMAIL_APP_PASSWORD` — a Gmail App Password for that account
+
+Optional:
+- `CONTACT_TO_EMAIL` — recipient address (defaults to `nadhir.halbouni5@gmail.com`)
+
+When these variables are missing, the API returns `503` and the form shows an error state instead of silently dropping messages.
+
 Deploy note: `dist/` is intentionally committed — build locally, then push directly to the VPS.
