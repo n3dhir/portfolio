@@ -18,6 +18,8 @@ npm run build
 npm run preview
 ```
 
+Local development: `npm run dev` serves the app on http://127.0.0.1:5173, and `npm run preview` serves the production build.
+
 Notes:
 - Edit content in `src/data/cv.js` (single source of truth for all pages).
 - Pages live in `src/pages/`, layout/nav in `src/components/site/`.
