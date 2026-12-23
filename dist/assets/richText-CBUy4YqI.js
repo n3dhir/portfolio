@@ -1,0 +1,1 @@
+import{j as t}from"./index-jbCJGRZs.js";function o(n){return String(n).split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g).map((s,e)=>s.startsWith("**")&&s.endsWith("**")?t.jsx("strong",{className:"font-semibold text-foreground",children:s.slice(2,-2)},e):s.startsWith("*")&&s.endsWith("*")&&s.length>2?t.jsx("em",{children:s.slice(1,-1)},e):s)}export{o as r};
